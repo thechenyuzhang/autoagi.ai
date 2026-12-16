@@ -4,8 +4,8 @@ import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "AutoAGI.ai - Build AI Apps in Minutes",
-  description: "Build AI Apps in Minutes",
+  title: "AutoAGI.ai | Autonomous agents",
+  description: "Explore the AutoAGI project and its interest forms.",
 };
 
 export default function RootLayout({
