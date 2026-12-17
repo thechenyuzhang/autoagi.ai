@@ -1,27 +1,28 @@
-# AutoAGI.ai · Product concept site
+# AutoAGI.ai · Which task would you delegate?
 
-A small Next.js site introduces an autonomous-agent product concept and collects interest through linked forms. This repository contains the original public-facing page.
+In 2023 I was exploring how an assistant might plan a task, act on it and recover when an action failed. Before choosing tools, I wanted to narrow the question to what a visitor would actually hand over. This repository preserves the Next.js concept page for that idea.
 
-## Three audiences, one destination
+## Three entry points, one form
 
-The homepage offers **AI+Education**, **AI+PAAS** and **AI+Q&A**. A visitor might arrive looking for help learning a subject, infrastructure for an application or answers to a question. Comparing these cards makes one design choice visible. The three links point to the same form.
+[The homepage](src/app/page.tsx) gives visitors three choices. Here is how I would use those labels in a design interview.
 
-That makes this a useful example of a concept test. If the goal were to learn which idea drew someone in, the form or the navigation would need to preserve that choice. Counting all responses together would lose it.
+| Card | Example task | Where would a person want control? |
+|---|---|---|
+| AI+Education | Assemble a week of practice | Approve the learning goal before scheduling |
+| AI+PAAS | Prepare an application environment | Review permissions before changing resources |
+| AI+Q&A | Resolve a question from conflicting sources | Inspect the disagreement before accepting an answer |
 
-## Implementation
+All three cards link to the **same form URL**. This keeps the page simple, but the URL loses which card the visitor chose. Preserving that choice would make it possible to compare the tasks visitors describe across audiences.
 
-[The page](src/app/page.tsx) defines the headline, cards and external links. [The layout](src/app/layout.tsx) sets navigation metadata and typography. [The hello route](src/app/api/hello/route.ts) is a starter API example.
+Planning, execution and recovery remain design questions. The [sample API route](src/app/api/hello/route.ts) serves a starter example. The repository contains no agent performance results.
 
-Start the development server, open the root page and tab through the interest cards. Verify focus order and link destinations without submitting a form. The Google font may require network access during setup.
-
-## Run locally
+<details>
+<summary>Inspect the Next.js page</summary>
 
 ```sh
 npm ci && npm run dev
 ```
 
-## Prototype scope
+Open `/` and tab through the three cards. Compare each link destination without submitting the external form. [The layout](src/app/layout.tsx) defines metadata and typography. The Google font may require network access during setup.
 
-The available artifact is a landing page. An agent planner, execution environment and task-performance results are outside this checkout.
-
-When revisiting this page, start by checking whether the card labels make the three intended uses distinguishable. A screen capture and a short explanation of each destination would be a more useful milestone than adding another category.
+</details>
